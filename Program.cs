@@ -66,7 +66,7 @@ while (!exitRequested)
             break;
         case "7":
             // display HowAppUsesSolid.html in browser
-            string filePath = "HowAppUsesSolid.html";
+            string filePath = "AboutSolid.html";
             if (System.IO.File.Exists(filePath))
             {
                 System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
