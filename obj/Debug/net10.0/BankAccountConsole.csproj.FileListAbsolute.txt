@@ -1,0 +1,14 @@
+/home/sdavies/Documents/Projects/BankAccountConsole/bin/Debug/net10.0/BankAccountConsole
+/home/sdavies/Documents/Projects/BankAccountConsole/bin/Debug/net10.0/BankAccountConsole.deps.json
+/home/sdavies/Documents/Projects/BankAccountConsole/bin/Debug/net10.0/BankAccountConsole.runtimeconfig.json
+/home/sdavies/Documents/Projects/BankAccountConsole/bin/Debug/net10.0/BankAccountConsole.dll
+/home/sdavies/Documents/Projects/BankAccountConsole/bin/Debug/net10.0/BankAccountConsole.pdb
+/home/sdavies/Documents/Projects/BankAccountConsole/obj/Debug/net10.0/BankAccountConsole.GeneratedMSBuildEditorConfig.editorconfig
+/home/sdavies/Documents/Projects/BankAccountConsole/obj/Debug/net10.0/BankAccountConsole.AssemblyInfoInputs.cache
+/home/sdavies/Documents/Projects/BankAccountConsole/obj/Debug/net10.0/BankAccountConsole.AssemblyInfo.cs
+/home/sdavies/Documents/Projects/BankAccountConsole/obj/Debug/net10.0/BankAccountConsole.csproj.CoreCompileInputs.cache
+/home/sdavies/Documents/Projects/BankAccountConsole/obj/Debug/net10.0/BankAccountConsole.dll
+/home/sdavies/Documents/Projects/BankAccountConsole/obj/Debug/net10.0/refint/BankAccountConsole.dll
+/home/sdavies/Documents/Projects/BankAccountConsole/obj/Debug/net10.0/BankAccountConsole.pdb
+/home/sdavies/Documents/Projects/BankAccountConsole/obj/Debug/net10.0/BankAccountConsole.genruntimeconfig.cache
+/home/sdavies/Documents/Projects/BankAccountConsole/obj/Debug/net10.0/ref/BankAccountConsole.dll

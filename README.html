@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How This App Uses SOLID</title>
+    <style>
+        :root {
+            --bg: #0f1115;
+            --panel: #171a21;
+            --panel-alt: #1e2330;
+            --text: #e8ecf3;
+            --muted: #a7b0c0;
+            --accent: #62d0ff;
+            --accent-soft: rgba(98, 208, 255, 0.12);
+            --border: #2b3242;
+            --good: #6ee7b7;
+            --warn: #fbbf24;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+            background:
+                radial-gradient(circle at top left, rgba(98, 208, 255, 0.12), transparent 28%),
+                radial-gradient(circle at top right, rgba(110, 231, 183, 0.08), transparent 24%),
+                linear-gradient(180deg, #0b0d12 0%, var(--bg) 100%);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .page {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 48px 20px 64px;
+        }
+
+        .hero {
+            padding: 32px;
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            background: linear-gradient(135deg, rgba(98, 208, 255, 0.08), rgba(255, 255, 255, 0.02));
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+        }
+
+        .eyebrow {
+            display: inline-block;
+            margin-bottom: 12px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-size: 0.84rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0 0 12px;
+            font-size: clamp(2rem, 4vw, 3.4rem);
+            line-height: 1.1;
+        }
+
+        .intro {
+            max-width: 760px;
+            color: var(--muted);
+            font-size: 1.05rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .stat {
+            padding: 18px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 1.6rem;
+            color: var(--text);
+        }
+
+        .stat span {
+            color: var(--muted);
+        }
+
+        .sections {
+            display: grid;
+            gap: 18px;
+            margin-top: 28px;
+        }
+
+        .card {
+            padding: 24px;
+            border-radius: 22px;
+            background: linear-gradient(180deg, var(--panel) 0%, var(--panel-alt) 100%);
+            border: 1px solid var(--border);
+        }
+
+        .card h2 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .summary {
+            margin: 0 0 12px;
+            color: var(--text);
+        }
+
+        .notes {
+            margin: 0;
+            padding-left: 18px;
+            color: var(--muted);
+        }
+
+        .notes li + li {
+            margin-top: 8px;
+        }
+
+        .tag {
+            display: inline-block;
+            margin-bottom: 12px;
+            padding: 5px 10px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        .strong {
+            color: var(--good);
+            background: rgba(110, 231, 183, 0.12);
+        }
+
+        .partial {
+            color: var(--warn);
+            background: rgba(251, 191, 36, 0.12);
+        }
+
+        .footer {
+            margin-top: 28px;
+            padding: 20px 24px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            color: var(--muted);
+        }
+
+        code {
+            color: var(--accent);
+            font-family: "Cascadia Code", "Fira Code", monospace;
+        }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <section class="hero">
+            <div class="eyebrow">Architecture Review</div>
+            <h1>How This App Uses SOLID</h1>
+            <p class="intro">
+                This bank account console application uses several SOLID ideas directly in its model and service design.
+                The strongest areas are abstraction, polymorphism, and separating audit behavior from account behavior.
+                Some principles are applied more completely than others, which is normal for a small teaching-oriented app.
+            </p>
+            <div class="grid">
+                <div class="stat">
+                    <strong>5</strong>
+                    <span>SOLID principles reviewed</span>
+                </div>
+                <div class="stat">
+                    <strong>3</strong>
+                    <span>Principles applied clearly</span>
+                </div>
+                <div class="stat">
+                    <strong>2</strong>
+                    <span>Principles applied partially</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="sections">
+            <article class="card">
+                <div class="tag strong">Strong</div>
+                <h2>Single Responsibility Principle</h2>
+                <p class="summary">
+                    Each main type now has a more focused job.
+                </p>
+                <ul class="notes">
+                    <li><code>BankAccount</code> manages core account state and rules like deposits, withdrawals, freezing, and balance tracking.</li>
+                    <li><code>AuditLogger</code> handles audit output instead of the account model writing directly to the console.</li>
+                    <li><code>BankEmployee</code> coordinates the freeze workflow by combining account operations with audit logging.</li>
+                    <li><code>Program</code> remains the console UI and orchestration layer.</li>
+                </ul>
+            </article>
+
+            <article class="card">
+                <div class="tag strong">Strong</div>
+                <h2>Open/Closed Principle</h2>
+                <p class="summary">
+                    The app is open to extension through new account types without changing the core account abstraction.
+                </p>
+                <ul class="notes">
+                    <li><code>BankAccount</code> defines the shared contract through abstract members like <code>AccountType</code> and <code>CalculateMonthlyBenefitOrCost()</code>.</li>
+                    <li><code>CheckingAccount</code> and <code>SavingsAccount</code> provide their own implementations without modifying the base class.</li>
+                    <li>The monthly adjustment flow depends on <code>IMonthlyAdjustableAccount</code> rather than the concrete checking type, so other account types can opt in later.</li>
+                </ul>
+            </article>
+
+            <article class="card">
+                <div class="tag strong">Strong</div>
+                <h2>Liskov Substitution Principle</h2>
+                <p class="summary">
+                    Derived account types can be used wherever a <code>BankAccount</code> is expected.
+                </p>
+                <ul class="notes">
+                    <li>The console app stores both checking and savings accounts in variables typed as <code>BankAccount</code>.</li>
+                    <li>Shared workflows such as summary display, withdrawal, deposit, and benefit/cost reporting operate against the base type.</li>
+                    <li>That means callers do not need special-case logic just to treat savings and checking as accounts.</li>
+                </ul>
+            </article>
+
+            <article class="card">
+                <div class="tag partial">Partial</div>
+                <h2>Interface Segregation Principle</h2>
+                <p class="summary">
+                    The app uses small interfaces, but only in a limited way.
+                </p>
+                <ul class="notes">
+                    <li><code>IAccountAuditLogger</code> is focused and gives <code>BankEmployee</code> only the logging behavior it needs.</li>
+                    <li><code>IMonthlyAdjustableAccount</code> is also narrow and avoids forcing every account type to support monthly adjustments.</li>
+                    <li>However, most behaviors still depend directly on the larger <code>BankAccount</code> abstraction rather than smaller role-based interfaces.</li>
+                </ul>
+            </article>
+
+            <article class="card">
+                <div class="tag partial">Partial</div>
+                <h2>Dependency Inversion Principle</h2>
+                <p class="summary">
+                    The employee workflow now depends on an abstraction, but the app still constructs concrete types directly in the console entry point.
+                </p>
+                <ul class="notes">
+                    <li><code>BankEmployee</code> depends on <code>IAccountAuditLogger</code>, not directly on <code>AuditLogger</code>.</li>
+                    <li>This is a good DIP improvement because the logging implementation can be replaced without changing employee logic.</li>
+                    <li><code>Program</code> still creates <code>CheckingAccount</code>, <code>SavingsAccount</code>, <code>AuditLogger</code>, and <code>BankEmployee</code> itself, so inversion is not applied everywhere.</li>
+                </ul>
+            </article>
+        </section>
+
+        <section class="footer">
+            Overall, this app now demonstrates SOLID most clearly through abstraction in <code>BankAccount</code>, polymorphism in the account types,
+            and dependency-based collaboration between <code>BankEmployee</code> and <code>IAccountAuditLogger</code>. The remaining improvement area is
+            pushing more construction and orchestration concerns out of the console entry point.
+        </section>
+    </main>
+</body>
+</html>
